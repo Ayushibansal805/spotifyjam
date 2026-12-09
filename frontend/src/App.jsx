@@ -49,4 +49,4 @@ function clock(x){try{return new Date(x).toLocaleTimeString([],{hour:'numeric',m
 function Content(){const a=useAuth(),[room,R]=useState(null);if(!a.token||!a.user)return <Login/>;return room?<Room key={room.code} initial={room} onLeave={()=>{R(null);history.replaceState({},'',location.pathname)}}/>:<Home onRoom={R}/>}
 export default function App(){return <AuthProvider><Content/></AuthProvider>}
 
-\n
+
