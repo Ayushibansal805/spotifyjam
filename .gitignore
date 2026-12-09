@@ -15,6 +15,7 @@ frontend/dist/
 # Generated demo audio (created by backend/src/demoAudio.js)
 backend/public/demo-*.wav
 backend/public/demo-tone.wav
+backend/public/artwork/demo-*.svg
 
 # User-uploaded audio is local runtime data, not source code.
 backend/public/uploads/
