@@ -654,6 +654,7 @@ export default function Room({
           me={me}
           onlineIds={onlineIds}
           manage={manage}
+          onLeaveRoom={leaveRoom}
           a={a}
           X={X}
         />

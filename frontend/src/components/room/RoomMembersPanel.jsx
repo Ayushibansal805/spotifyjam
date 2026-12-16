@@ -5,6 +5,7 @@ export default function RoomMembersPanel({
   me,
   onlineIds,
   manage,
+  onLeaveRoom,
   a,
   X,
 }) {
@@ -132,6 +133,12 @@ export default function RoomMembersPanel({
           Close room
         </button>
       )}
+      <button
+        className="manage-button leave-room-button"
+        onClick={onLeaveRoom}
+      >
+        Leave room
+      </button>
     </section>
   );
 }
