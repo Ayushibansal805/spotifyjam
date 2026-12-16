@@ -35,7 +35,7 @@ export default function RoomPlayer({
           ))}
         </div>
         <div className="orbit" />
-        <span>â™«</span>
+        <span className="music-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M38 10v32a9 9 0 1 1-6-8V18l24-6v25a9 9 0 1 1-6-8V19z" /></svg></span>
         <div className="equalizer">
           <i />
           <i />
@@ -127,19 +127,15 @@ export default function RoomPlayer({
         <span>{time((track?.durationMs || 0) / 1000)}</span>
       </div>
       <div className="controls">
-        <button disabled={!canControl} onClick={() => command("SEEK", 0)}>
-          â†º
-        </button>
+        <button aria-label="Previous track" disabled={!canControl} onClick={() => command("PREVIOUS")}><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm12 0v14L8 12z"/></svg></button>
         <button
           className="play"
           disabled={!canControl}
           onClick={() => command(room.playback.isPlaying ? "PAUSE" : "PLAY")}
         >
-          {room.playback.isPlaying ? "â…¡" : "â–¶"}
+          {room.playback.isPlaying ? String.fromCodePoint(9208) : String.fromCodePoint(9654)}
         </button>
-        <button disabled={!canControl} onClick={() => command("SKIP")}>
-          â† 
-        </button>
+        <button aria-label="Next track" disabled={!canControl} onClick={() => command("SKIP")}><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM6 5v14l10-7z"/></svg></button>
       </div>
       {me && me.role !== "host" && me.role !== "admin" && (
         <button
