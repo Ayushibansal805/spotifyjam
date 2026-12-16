@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export default function ProfilePage({ auth: a, api, err, Sidebar, Top }) {
-  (([name, Name] = useState(a.user.name || "")),
-    ([bio, Bio] = useState("")),
-    ([avatar, Avatar] = useState(a.user.avatarUrl || "")),
-    ([genres, Genres] = useState((a.user.favoriteGenres || []).join(", "))),
-    ([notice, Notice] = useState("")),
-    ([error, ErrorText] = useState("")),
-    ([busy, Busy] = useState(false)));
+  const [name, Name] = useState(a.user.name || ""),
+    [bio, Bio] = useState(""),
+    [avatar, Avatar] = useState(a.user.avatarUrl || ""),
+    [genres, Genres] = useState((a.user.favoriteGenres || []).join(", ")),
+    [notice, Notice] = useState(""),
+    [error, ErrorText] = useState(""),
+    [busy, Busy] = useState(false);
   useEffect(() => {
     api(a.token)
       .get("/profile")

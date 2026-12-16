@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export default function LibraryPage({ auth: a, api, err, Sidebar, Top }) {
-  (([saved, Saved] = useState([])),
-    ([results, Results] = useState([])),
-    ([query, Query] = useState("")),
-    ([error, ErrorText] = useState("")),
-    ([busy, Busy] = useState(false)));
+  const [saved, Saved] = useState([]),
+    [results, Results] = useState([]),
+    [query, Query] = useState(""),
+    [error, ErrorText] = useState(""),
+    [busy, Busy] = useState(false);
   const reload = () =>
     api(a.token)
       .get("/library")

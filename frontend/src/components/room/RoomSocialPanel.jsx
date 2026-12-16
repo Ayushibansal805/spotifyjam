@@ -1,3 +1,4 @@
+import React from "react";
 import { QueuePanel } from "./QueuePanel.jsx";
 import { ChatPanel } from "./ChatPanel.jsx";
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { io } from "socket.io-client";
 import SyncDiagnostics from "../components/SyncDiagnostics.jsx";
@@ -16,7 +16,6 @@ export default function Room({
   Sidebar,
   Top,
   LoadingScreen,
-  SyncDiagnostics,
   time,
   clock,
   copyText,
