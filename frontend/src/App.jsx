@@ -524,8 +524,10 @@ function clock(x) {
 }
 function Content() {
   const a = useAuth(),
-    [room, R] = useState(null),
+    [roomState, R] = useState(null),
+    room = roomState?.ownerId === a.user?.id ? roomState.data : null,
     page = new URLSearchParams(location.search).get("page") || "home";
+  const openRoom = (data) => R({ ownerId: a.user?.id, data });
   if (!a.token || !a.user) return <Login />;
   if (room)
     return (
@@ -557,7 +559,7 @@ function Content() {
     return (
       <ProfilePage auth={a} api={api} err={err} Sidebar={Sidebar} Top={Top} />
     );
-  return <Home onRoom={R} />;
+  return <Home onRoom={openRoom} />;
 }
 export default function App() {
   return (
