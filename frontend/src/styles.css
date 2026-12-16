@@ -5,6 +5,7 @@
   background: #111113;
   font-synthesis: none;
   --lime: #b8f36a;
+  --coral: #ff7892;
   --muted: #96969c;
   --line: #2b2b30;
   --panel: #1a1a1d;
@@ -653,7 +654,13 @@ audio {
   font-size: 19px;
 }
 .controls button:hover:not(:disabled) {
-  color: var(--lime);
+  color: var(--coral);
+}
+.controls button svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+  vertical-align: middle;
 }
 .controls .play {
   display: grid;
@@ -1495,12 +1502,14 @@ audio {
 /* Room polish and clear role controls */
 :root {
   --lime: #d8ff76;
+  --coral: #ff7892;
   --panel: #19191f;
   --line: #31313a;
 }
 .hero,
 .room-banner {
   background:
+    radial-gradient(ellipse at 12% 92%, #ff78921f 0, transparent 32%),
     radial-gradient(ellipse at 88% 10%, #705080 0, transparent 35%),
     linear-gradient(112deg, #262331, #302b3b 55%, #19191f);
 }
@@ -1530,6 +1539,34 @@ audio {
 }
 .album .orbit {
   animation: spin 24s linear infinite;
+}
+.music-mark {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+}
+.music-mark svg {
+  width: clamp(42px, 12vw, 72px);
+  fill: var(--coral);
+  filter: drop-shadow(0 0 16px #ff789288);
+}
+.banner-art svg {
+  width: 58%;
+  fill: var(--coral);
+  stroke: #ffffff50;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 18px #ff789266);
+}
+.banner-art svg circle:nth-child(-n + 2) {
+  fill: none;
+}
+.banner-art svg circle:last-of-type {
+  fill: var(--lime);
+  stroke: none;
+}
+.role-dj,
+.sync b {
+  color: var(--coral);
 }
 .player-card:has(audio:not([src])) .album .orbit {
   animation: none;

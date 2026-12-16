@@ -549,7 +549,7 @@ export default function Room({
           <LoadingScreen message="Joining everyone in the room?" />
         )}
         <section className="room-banner">
-          <div className="banner-art">â™«</div>
+          <div className="banner-art" aria-label="JamRoom music"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="8"/><path d="M56 25v37a9 9 0 1 1-5-8V33l25-6v28a9 9 0 1 1-5-8V23z"/></svg></div>
           <div className="banner-copy">
             <p className="eyebrow">JAM ROOM Â· {code}</p>
             <h1>{room.name}</h1>

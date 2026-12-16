@@ -111,6 +111,8 @@ const roomSchema = new mongoose.Schema(
       skipThresholdPct: { type: Number, default: 60 },
     },
     skipVotes: [mongoose.Schema.Types.ObjectId],
+    playbackHistory: [{ type: mongoose.Schema.Types.ObjectId, ref: "Track" }],
+    playbackForward: [{ type: mongoose.Schema.Types.ObjectId, ref: "Track" }],
     queue: [
       {
         trackId: { type: mongoose.Schema.Types.ObjectId, ref: "Track" },
@@ -399,6 +401,8 @@ async function advanceAtTrackEnd(code, version) {
     }
     const next = sortQ(r.queue)[0];
     if (next) {
+      if (r.playback.trackId) r.playbackHistory.push(r.playback.trackId);
+      r.playbackForward = [];
       r.playback.trackId = next.trackId;
       r.queue.pull(next._id);
       r.playback.positionMs = 0;
@@ -1259,7 +1263,14 @@ io.on("connection", (s) => {
       const v = z
         .object({
           code: z.string().length(6),
-          action: z.enum(["PLAY", "PAUSE", "SEEK", "SKIP", "PLAY_NOW"]),
+          action: z.enum([
+            "PLAY",
+            "PAUSE",
+            "SEEK",
+            "PREVIOUS",
+            "SKIP",
+            "PLAY_NOW",
+          ]),
           positionMs: z.number().min(0).optional(),
           queueItemId: z.string().optional(),
           expectedVersion: z.number().int().nonnegative().optional(),
@@ -1281,18 +1292,37 @@ io.on("connection", (s) => {
       if (v.action === "PLAY") r.playback.isPlaying = true;
       if (v.action === "PAUSE") r.playback.isPlaying = false;
       if (v.action === "SEEK") pos = v.positionMs;
+      if (v.action === "PREVIOUS") {
+        const previous = r.playbackHistory.pop();
+        if (previous) {
+          if (r.playback.trackId) r.playbackForward.push(r.playback.trackId);
+          r.playback.trackId = previous;
+        }
+        r.playback.isPlaying = true;
+        pos = 0;
+      }
       if (v.action === "PLAY_NOW") {
         const queued = v.queueItemId && r.queue.id(v.queueItemId);
         if (!queued)
           throw fail(404, "QUEUE_ITEM_NOT_FOUND", "Queue item not found.");
+        if (r.playback.trackId) r.playbackHistory.push(r.playback.trackId);
+        r.playbackForward = [];
         r.playback.trackId = queued.trackId;
         r.queue.pull(queued._id);
         pos = 0;
         r.playback.isPlaying = true;
       }
       if (v.action === "SKIP") {
-        const n = sortQ(r.queue)[0];
-        if (n) {
+        const forward = r.playbackForward.pop(),
+          n = sortQ(r.queue)[0];
+        if (forward) {
+          if (r.playback.trackId) r.playbackHistory.push(r.playback.trackId);
+          r.playback.trackId = forward;
+          pos = 0;
+          r.playback.isPlaying = true;
+        } else if (n) {
+          if (r.playback.trackId) r.playbackHistory.push(r.playback.trackId);
+          r.playbackForward = [];
           r.playback.trackId = n.trackId;
           r.queue.pull(n._id);
           pos = 0;
@@ -1368,6 +1398,8 @@ io.on("connection", (s) => {
       if (advanced) {
         const next = sortQ(r.queue)[0];
         if (next) {
+          if (r.playback.trackId) r.playbackHistory.push(r.playback.trackId);
+          r.playbackForward = [];
           r.playback.trackId = next.trackId;
           r.queue.pull(next._id);
           r.playback.positionMs = 0;
