@@ -6,6 +6,7 @@ export function QueuePanel({
   a,
   canControl,
   queueAction,
+  command,
   query,
   Q,
   tracks,
@@ -42,6 +43,15 @@ export function QueuePanel({
               <small>{item.track.artist}</small>
               <small>Added by {item.addedByName || "a listener"}</small>
             </div>
+            {canControl && (
+              <button
+                className="manage-button play-queue-now"
+                onClick={() => command("PLAY_NOW", undefined, item.id)}
+                aria-label={`Play ${item.track.title} now`}
+              >
+                Play now
+              </button>
+            )}
             <button
               className={item.votes.includes(a.user.id) ? "vote on" : "vote"}
               disabled={me?.role === "admin"}

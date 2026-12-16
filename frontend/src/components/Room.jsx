@@ -463,16 +463,21 @@ export default function Room({
       });
     });
   }
-  async function command(action, positionMs) {
-    if (action === "PLAY" && audio.current) {
+  async function command(action, positionMs, queueItemId) {
+    if ((action === "PLAY" || action === "PLAY_NOW") && audio.current) {
       audioStart();
       audio.current
         .play()
         .then(() => Tap(false))
         .catch(() => Tap(true));
+    } else if (action === "PAUSE") {
+      // Pause the local element in the click handler so the control responds
+      // immediately while the shared state change is acknowledged by the room.
+      audio.current?.pause();
+      Tap(false);
     }
     try {
-      await emit("playback:command", { action, positionMs });
+      await emit("playback:command", { action, positionMs, queueItemId });
       X("");
     } catch (e) {
       X(e.message);
@@ -625,6 +630,7 @@ export default function Room({
             a={a}
             canControl={canControl}
             queueAction={queueAction}
+            command={command}
             query={query}
             Q={Q}
             tracks={tracks}
@@ -648,6 +654,7 @@ export default function Room({
           me={me}
           onlineIds={onlineIds}
           manage={manage}
+          onLeaveRoom={leaveRoom}
           a={a}
           X={X}
         />

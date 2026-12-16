@@ -1259,8 +1259,9 @@ io.on("connection", (s) => {
       const v = z
         .object({
           code: z.string().length(6),
-          action: z.enum(["PLAY", "PAUSE", "SEEK", "SKIP"]),
+          action: z.enum(["PLAY", "PAUSE", "SEEK", "SKIP", "PLAY_NOW"]),
           positionMs: z.number().min(0).optional(),
+          queueItemId: z.string().optional(),
           expectedVersion: z.number().int().nonnegative().optional(),
           commandId: z.string().uuid().optional(),
         })
@@ -1280,6 +1281,15 @@ io.on("connection", (s) => {
       if (v.action === "PLAY") r.playback.isPlaying = true;
       if (v.action === "PAUSE") r.playback.isPlaying = false;
       if (v.action === "SEEK") pos = v.positionMs;
+      if (v.action === "PLAY_NOW") {
+        const queued = v.queueItemId && r.queue.id(v.queueItemId);
+        if (!queued)
+          throw fail(404, "QUEUE_ITEM_NOT_FOUND", "Queue item not found.");
+        r.playback.trackId = queued.trackId;
+        r.queue.pull(queued._id);
+        pos = 0;
+        r.playback.isPlaying = true;
+      }
       if (v.action === "SKIP") {
         const n = sortQ(r.queue)[0];
         if (n) {
