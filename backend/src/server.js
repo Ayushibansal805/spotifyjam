@@ -20,7 +20,7 @@ for (const k of ["MONGO_URI", "JWT_SECRET", "REDIS_URL"])
 const cfg = {
   port: Number(process.env.PORT || 5000),
   origin: process.env.CLIENT_URL || "http://localhost:5173",
-  authMax: 5,
+  authMax: 20,
   apiMax: 100,
   socketMax: 20,
   playMax: 8,
@@ -472,7 +472,7 @@ const adminEmails = new Set(
 const api = express.Router();
 api.post(
   "/auth/register",
-  limit("auth", cfg.authMax, 900000),
+  limit("auth-register", cfg.authMax, 900000),
   run(async (req, res) => {
     const b = z
         .object({
@@ -509,7 +509,7 @@ api.post(
 );
 api.post(
   "/auth/login",
-  limit("auth", cfg.authMax, 900000),
+  limit("auth-login", cfg.authMax, 900000),
   run(async (req, res) => {
     const b = z
         .object({ email: z.string().email(), password: z.string().min(1) })
