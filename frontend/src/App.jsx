@@ -29,25 +29,51 @@ const api = (t) =>
       ? "Cannot reach JamRoom. Start the backend and make sure it is using the same computer address."
       : e.response?.data?.error?.message || e.message || "Something went wrong";
 function AuthProvider({ children }) {
-  const [token, setToken] = useState(localStorage.getItem("jam-token") || ""),
-    [user, setUser] = useState(
-      JSON.parse(localStorage.getItem("jam-user") || "null"),
-    );
+  const readSession = () => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("jam-session") || "null");
+      if (!saved?.token || !saved?.user) return null;
+      if (Date.now() - Number(saved.lastActive || 0) > 20 * 60 * 1000) {
+        sessionStorage.removeItem("jam-session");
+        return null;
+      }
+      return saved;
+    } catch {
+      sessionStorage.removeItem("jam-session");
+      return null;
+    }
+  };
+  const [session, setSession] = useState(readSession),
+    token = session?.token || "",
+    user = session?.user || null;
+  useEffect(() => {
+    if (!token) return;
+    const refresh = () => {
+      if (document.visibilityState !== "visible") return;
+      const next = { ...session, lastActive: Date.now() };
+      sessionStorage.setItem("jam-session", JSON.stringify(next));
+      setSession(next);
+    };
+    refresh();
+    const timer = setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [token]);
   const value = useMemo(
     () => ({
       token,
       user,
       save: (d) => {
-        localStorage.setItem("jam-token", d.token);
-        localStorage.setItem("jam-user", JSON.stringify(d.user));
-        setToken(d.token);
-        setUser(d.user);
+        const next = { token: d.token, user: d.user, lastActive: Date.now() };
+        sessionStorage.setItem("jam-session", JSON.stringify(next));
+        setSession(next);
       },
       logout: () => {
-        localStorage.removeItem("jam-token");
-        localStorage.removeItem("jam-user");
-        setToken("");
-        setUser(null);
+        sessionStorage.removeItem("jam-session");
+        setSession(null);
       },
     }),
     [token, user],
@@ -62,19 +88,18 @@ function AuthProvider({ children }) {
       .then((r) => {
         if (!live) return;
         const d = r.data.data;
-        setUser(d.user);
-        localStorage.setItem("jam-user", JSON.stringify(d.user));
-        if (d.token) {
-          localStorage.setItem("jam-token", d.token);
-          setToken(d.token);
-        }
+        const next = {
+          token: d.token || token,
+          user: d.user,
+          lastActive: Date.now(),
+        };
+        sessionStorage.setItem("jam-session", JSON.stringify(next));
+        setSession(next);
       })
       .catch((e) => {
         if (live && e.response?.status === 401) {
-          localStorage.removeItem("jam-token");
-          localStorage.removeItem("jam-user");
-          setToken("");
-          setUser(null);
+          sessionStorage.removeItem("jam-session");
+          setSession(null);
         }
       });
     return () => {
@@ -525,7 +550,10 @@ function clock(x) {
 function Content() {
   const a = useAuth(),
     [roomState, R] = useState(null),
-    room = roomState?.ownerId === a.user?.id ? roomState.data : null,
+    room =
+      a.user?.id && roomState?.ownerId === a.user.id
+        ? roomState.data || null
+        : null,
     page = new URLSearchParams(location.search).get("page") || "home";
   const openRoom = (data) => R({ ownerId: a.user?.id, data });
   if (!a.token || !a.user) return <Login />;
