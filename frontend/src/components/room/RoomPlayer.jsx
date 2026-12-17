@@ -35,7 +35,7 @@ export default function RoomPlayer({
           ))}
         </div>
         <div className="orbit" />
-        <span className="music-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M38 10v32a9 9 0 1 1-6-8V18l24-6v25a9 9 0 1 1-6-8V19z" /></svg></span>
+        <span className="music-mark"><img src="/jamroom-logo.png" alt="JamRoom" /></span>
         <div className="equalizer">
           <i />
           <i />
@@ -52,11 +52,11 @@ export default function RoomPlayer({
           <h2>{track?.title || "No track selected"}</h2>
           <p>{track?.artist || "Search and add a track"}</p>
           <small>
-            {track?.attribution} Â· {track?.licence}
+            {track?.attribution} {"\u00B7"} {track?.licence}
           </small>
         </div>
         <button className="heart" aria-label="Like track">
-          â™¡
+          {"\u2661"}
         </button>
       </div>
       <audio
@@ -175,7 +175,7 @@ export default function RoomPlayer({
         <span>{Math.round(volume * 100)}%</span>
       </div>
       <div className="player-foot">
-        <span>â™« Shared playback</span>
+        <span>Shared playback</span>
         <span>
           {room.playback.isPlaying
             ? "Playing for everyone"

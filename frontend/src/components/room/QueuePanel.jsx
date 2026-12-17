@@ -29,7 +29,8 @@ export function QueuePanel({
       </div>
       {!queue.length && (
         <div className="empty">
-          â™«<p>The queue is yours to shape.</p>
+          <img className="queue-empty-logo" src="/jamroom-logo.png" alt="JamRoom" />
+          <p>The queue is yours to shape.</p>
           <small>Search below and add a track.</small>
         </div>
       )}
@@ -37,7 +38,7 @@ export function QueuePanel({
         {queue.map((item, i) => (
           <div className="queue-item" key={item.id}>
             <span className="num">{String(i + 1).padStart(2, "0")}</span>
-            <span className="thumb">â™«</span>
+            <span className="thumb"><img src="/jamroom-logo.png" alt="" /></span>
             <div className="song">
               <b>{item.track.title}</b>
               <small>{item.track.artist}</small>
@@ -58,7 +59,7 @@ export function QueuePanel({
               onClick={() => queueAction("queue:vote", { itemId: item.id })}
               aria-label="Vote for this song"
             >
-              â†‘ {item.votes.length}
+              {"\u2191"} {item.votes.length}
             </button>
             {canControl && (
               <div className="queue-tools">
@@ -72,7 +73,7 @@ export function QueuePanel({
                     })
                   }
                 >
-                  â†‘
+                  {"\u2191"}
                 </button>
                 <button
                   disabled={i === queue.length - 1}
@@ -84,7 +85,7 @@ export function QueuePanel({
                     })
                   }
                 >
-                  â†“
+                  {"\u2193"}
                 </button>
               </div>
             )}
@@ -94,7 +95,7 @@ export function QueuePanel({
                 onClick={() => queueAction("queue:remove", { itemId: item.id })}
                 aria-label="Remove song"
               >
-                Ã—
+                {"\u00D7"}
               </button>
             )}
           </div>
@@ -149,7 +150,7 @@ export function QueuePanel({
                 <b>{t.title}</b>
                 <small>{t.artist}</small>
               </span>
-              <strong>＋</strong>
+              <strong>+</strong>
             </button>
             {t.sourceUrl && (
               <a
@@ -158,7 +159,7 @@ export function QueuePanel({
                 target="_blank"
                 rel="noreferrer"
               >
-                Artist &amp; licence · Jamendo
+                Artist &amp; licence &middot; Jamendo
               </a>
             )}
           </div>

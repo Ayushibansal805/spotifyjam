@@ -35,9 +35,15 @@ const uploadDir = path.resolve(
   process.env.AUDIO_UPLOAD_DIR ||
     fileURLToPath(new URL("../public/uploads/", import.meta.url)),
 );
-const redis = new Redis(process.env.REDIS_URL);
+const redis = new Redis(process.env.REDIS_URL, {
+  maxRetriesPerRequest: 2,
+  connectTimeout: 10000,
+  retryStrategy(attempt) {
+    return Math.min(attempt * 1000, 10000);
+  },
+});
 redis.on("error", (e) =>
-  console.error(
+    console.error(
     JSON.stringify({ level: "error", event: "redis.error", error: e.message }),
   ),
 );
@@ -742,7 +748,7 @@ api.get(
                   .pop()
                   .replaceAll("-", " ")
                   .toUpperCase(),
-                attribution: "Track by " + t.artist_name + " Â· Jamendo",
+                attribution: "Track by " + t.artist_name + " - Jamendo",
                 sourceUrl: t.shareurl,
                 artworkUrl: t.image,
               };
@@ -858,8 +864,8 @@ api.post(
         .parse(req.body),
       t =
         (await Track.findOne({
-          title: "Mango Sky",
-          source: "Original generated audio",
+          title: "Aaha Tamatar Bade Maje",
+          source: "User-provided audio",
           isActive: true,
         })) || (await Track.findOne({ isActive: true }));
     if (!t)
@@ -1540,7 +1546,7 @@ io.on("connection", (s) => {
                     .pop()
                     .replaceAll("-", " ")
                     .toUpperCase(),
-                  attribution: "Track by " + item.artist_name + " · Jamendo",
+                attribution: "Track by " + t.artist_name + " - Jamendo",
                   sourceUrl: item.shareurl,
                   artworkUrl: item.image,
                   isActive: true,
@@ -1717,7 +1723,14 @@ io.on("connection", (socket) => {
         .object({
           code: z.string().length(6),
           messageId: z.string(),
-          emoji: z.enum(["â¤ï¸", "ðŸ˜‚", "ðŸ”¥", "ðŸ‘"]),
+          emoji: z.string().refine((emoji) =>
+            [
+              "\u2764\uFE0F",
+              "\uD83D\uDE02",
+              "\uD83D\uDD25",
+              "\uD83D\uDC4F",
+            ].includes(emoji),
+          ),
         })
         .parse(payload);
       if (
@@ -1864,6 +1877,24 @@ await Track.updateMany(
   {
     $set: { audioUrl: "/media/demo-1.wav", durationMs: 36000, isActive: false },
   },
+);
+await Track.updateOne(
+  { title: "Aaha Tamatar Bade Maje", source: "User-provided audio" },
+  {
+    $set: {
+      artist: "JamRoom",
+      durationMs: 0,
+      audioUrl: "/media/audio/aaha-tamatar.mp3",
+      source: "User-provided audio",
+      licence: "User-provided audio",
+      attribution: "Audio supplied by the JamRoom project owner",
+      genre: "Bollywood",
+      moods: ["fun", "Bollywood", "comedy"],
+      isActive: true,
+    },
+    $setOnInsert: { title: "Aaha Tamatar Bade Maje" },
+  },
+  { upsert: true },
 );
 for (let i = 0; i < demoTracks.length; i++) {
   const t = demoTracks[i];

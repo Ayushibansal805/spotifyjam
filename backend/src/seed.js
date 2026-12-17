@@ -27,6 +27,24 @@ await Track.updateMany(
   { title: "Midnight Signal", source: "Original generated audio" },
   { $set: { isActive: false } },
 );
+await Track.updateOne(
+  { title: "Aaha Tamatar Bade Maje", source: "User-provided audio" },
+  {
+    $set: {
+      artist: "JamRoom",
+      durationMs: 0,
+      audioUrl: "/media/audio/aaha-tamatar.mp3",
+      source: "User-provided audio",
+      licence: "User-provided audio",
+      attribution: "Audio supplied by the JamRoom project owner",
+      genre: "Bollywood",
+      moods: ["fun", "Bollywood", "comedy"],
+      isActive: true,
+    },
+    $setOnInsert: { title: "Aaha Tamatar Bade Maje" },
+  },
+  { upsert: true },
+);
 for (let i = 0; i < demoTracks.length; i++) {
   const t = demoTracks[i];
   await Track.updateOne(
