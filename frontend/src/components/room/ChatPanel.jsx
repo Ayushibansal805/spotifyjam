@@ -18,12 +18,13 @@ export function ChatPanel({
           <p className="eyebrow">ROOM CONVERSATION</p>
           <h2>Say something</h2>
         </div>
-        <small className="chat-live">â— LIVE</small>
+        <small className="chat-live">LIVE</small>
       </div>
       <div className="chat-messages">
         {!messages.length && (
           <div className="empty">
-            âœ¦<p>Say hi to your listening room.</p>
+            <img className="queue-empty-logo" src="/jamroom-logo.png" alt="JamRoom" />
+            <p>Say hi to your listening room.</p>
             <small>Messages disappear after 7 days.</small>
           </div>
         )}
@@ -72,14 +73,14 @@ export function ChatPanel({
           onChange={(e) => F(e.target.value)}
           disabled={me?.role === "admin"}
           maxLength="300"
-          placeholder="Message everyoneâ€¦"
+          placeholder="Message everyone..."
           aria-label="Chat message"
         />
         <button
           disabled={!draft.trim() || me?.role === "admin"}
           aria-label="Send message"
         >
-          â†‘
+          Send
         </button>
       </form>
     </div>

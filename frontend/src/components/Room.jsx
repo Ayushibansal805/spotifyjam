@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { io } from "socket.io-client";
-import SyncDiagnostics from "../components/SyncDiagnostics.jsx";
 import RoomPlayer from "./room/RoomPlayer.jsx";
 import RoomSocialPanel from "./room/RoomSocialPanel.jsx";
 import RoomMembersPanel from "./room/RoomMembersPanel.jsx";
@@ -549,12 +548,12 @@ export default function Room({
           <LoadingScreen message="Joining everyone in the room?" />
         )}
         <section className="room-banner">
-          <div className="banner-art" aria-label="JamRoom music"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="31"/><circle cx="50" cy="50" r="8"/><path d="M56 25v37a9 9 0 1 1-5-8V33l25-6v28a9 9 0 1 1-5-8V23z"/></svg></div>
+          <div className="banner-art"><img src="/jamroom-logo.png" alt="JamRoom" /></div>
           <div className="banner-copy">
-            <p className="eyebrow">JAM ROOM Â· {code}</p>
+            <p className="eyebrow">JAM ROOM {"\u00B7"} {code}</p>
             <h1>{room.name}</h1>
             <p>
-              {room.members.length} listening <span>â€¢</span>{" "}
+              {room.members.length} listening {"\u00B7"}{" "}
               {track?.title || "Shared listening room"}
             </p>
             <div className="invite">
@@ -566,36 +565,16 @@ export default function Room({
               />
               <button className="primary" onClick={share}>
                 {copied
-                  ? "Copied âœ“"
+                  ? "Copied"
                   : navigator.share
-                    ? "Share room â†—"
-                    : "Copy invite link â†—"}
+                    ? "Share room"
+                    : "Copy invite link"}
               </button>
             </div>
           </div>
         </section>
         {error && <p className="error">{error}</p>}
         {notice && <p className="success-note">{notice}</p>}
-        <div className="bar-label">
-          <p className="eyebrow">LISTENING NOW</p>
-          <span className="sync">
-            â— {Math.abs(drift) < 100 ? "IN SYNC" : "SYNCING"}{" "}
-            <b>
-              {drift > 0 ? "+" : ""}
-              {drift} ms
-            </b>
-          </span>
-        </div>
-        <SyncDiagnostics
-          connection={connection}
-          offset={offset}
-          rtt={rtt}
-          drift={drift}
-          lastResync={lastResync ? clock(lastResync) : null}
-          resyncing={resyncing}
-          connecting={connecting}
-          onResync={manualResync}
-        />
         <section className="room-grid">
           <RoomPlayer
             a={a}

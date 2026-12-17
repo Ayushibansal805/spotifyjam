@@ -108,12 +108,10 @@ function AuthProvider({ children }) {
   }, [token]);
   return <Auth.Provider value={value}>{children}</Auth.Provider>;
 }
-function LoadingScreen({ message = "Getting your room readyâ€¦" }) {
+function LoadingScreen({ message = "Getting your room ready..." }) {
   return (
     <div className="loading-screen" role="status" aria-live="polite">
-      <div className="loader-disc">
-        <span>j</span>
-      </div>
+      <div className="loader-disc"><img src="/jamroom-logo.png" alt="" /></div>
       <strong>jamroom</strong>
       <div className="loader-line">
         <i />
@@ -165,7 +163,7 @@ function Login() {
   return (
     <main className="auth">
       <section className="auth-art">
-        <div className="vinyl">â™«</div>
+        <div className="vinyl"><img src="/jamroom-logo.png" alt="JamRoom" /></div>
         <h2>
           Same song.
           <br />
@@ -175,7 +173,7 @@ function Login() {
       </section>
       <form className="auth-card" onSubmit={submit}>
         <a className="brand">
-          <b>j</b> jamroom
+          <img className="brand-logo" src="/jamroom-logo.png" alt="" /> jamroom
         </a>
         <p className="eyebrow">LISTEN TOGETHER</p>
         <h1>{mode === "login" ? "Welcome back" : "Create your account"}</h1>
@@ -226,7 +224,7 @@ function Login() {
         </div>
         {error && <p className="error">{error}</p>}
         <button className="primary full" disabled={busy}>
-          {busy ? "Signing you inâ€¦" : mode === "login" ? "Log in" : "Sign up"}
+          {busy ? "Signing you in..." : mode === "login" ? "Log in" : "Sign up"}
         </button>
         <button
           type="button"
@@ -241,8 +239,8 @@ function Login() {
           <LoadingScreen
             message={
               mode === "login"
-                ? "Signing you inâ€¦"
-                : "Creating your accountâ€¦"
+                ? "Signing you in..."
+                : "Creating your account..."
             }
           />
         )}
@@ -254,7 +252,7 @@ function Sidebar({ user, logout, active = "home" }) {
   return (
     <aside className="sidebar">
       <a className="brand" href="/?page=home">
-        <b>j</b> jamroom
+        <img className="brand-logo" src="/jamroom-logo.png" alt="" /> jamroom
       </a>
       <p className="eyebrow">MENU</p>
       <a
@@ -304,12 +302,12 @@ function Top({ user, logout }) {
   return (
     <header className="top">
       <div className="arrows">
-        <button>â€¹</button>
-        <button>â€º</button>
+        <button aria-label="Previous">{"\u2039"}</button>
+        <button aria-label="Next">{"\u203A"}</button>
       </div>
       <button className="profile-pill" onClick={logout}>
         <i>{user.name[0]?.toUpperCase()}</i>
-        {user.name}âŒ„
+        {user.name}
       </button>
     </header>
   );

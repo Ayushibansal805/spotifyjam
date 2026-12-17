@@ -17,8 +17,8 @@ export default function RoomMembersPanel({
           Room members <small>{room.members.length}</small>
         </h2>
         <p className="role-legend">
-          Host controls room Â· DJ controls playback Â· Listener joins the queue
-          Â· Admin moderates
+          Host controls room &middot; DJ controls playback &middot; Listener joins the queue
+          &middot; Admin moderates
         </p>
       </div>
       <div className="people-list">

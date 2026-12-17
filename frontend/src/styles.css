@@ -790,6 +790,19 @@ audio {
   background: linear-gradient(135deg, #75875d, #302b37);
   color: #e1ffb3;
 }
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.queue-empty-logo {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 0 22px #d8ff7650;
+}
 .song {
   display: grid;
   gap: 3px;
@@ -1549,6 +1562,35 @@ audio {
   width: clamp(42px, 12vw, 72px);
   fill: var(--coral);
   filter: drop-shadow(0 0 16px #ff789288);
+}
+.music-mark img {
+  width: clamp(56px, 18vw, 112px);
+  border-radius: 24%;
+  filter: drop-shadow(0 0 16px #d8ff7655);
+}
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.vinyl img,
+.loader-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.banner-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.bar-label,
+.sync-diagnostics {
+  display: none !important;
 }
 .banner-art svg {
   width: 58%;
